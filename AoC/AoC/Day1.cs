@@ -4,16 +4,17 @@ public class Day1
 {
     public int GetPassword(IEnumerable<string> lines)
     {
-        var combination = new CombinationRange();
+        var combination = new Combination();
 
         return lines.Count(x => combination.Turn(x) == 0);
     }
     
-    private record struct CombinationRange
+    private record struct Combination
     {
         private int _position;
+        private int _clicks;
 
-        public CombinationRange()
+        public Combination()
         {
             _position = 50;
         }
@@ -34,30 +35,63 @@ public class Day1
             return _position;
         }
         
-        public static CombinationRange operator +(CombinationRange range, int amount)
+        public static Combination operator +(Combination range, int amount)
         {
-            range._position += amount;
-            
-            while (range._position >= 100)
+            for (var i = 0; i < amount; i++)
             {
-                range._position -= 100;
+                range._position++;
+                
+                if(range._position == 100)
+                {
+                    range._position = 0;
+                }
+                
+                if(range._position == 0)
+                {
+                    range._clicks++;
+                }
             }
             
             return range;
         }
         
-        public static CombinationRange operator -(CombinationRange range, int amount)
+        public static Combination operator -(Combination range, int amount)
         {
-            range._position -= amount;
-            
-            while (range._position < 0)
+            for (var i = 0; i < amount; i++)
             {
-                range._position += 100;
+                range._position--;
+                
+                if(range._position == 0)
+                {
+                    range._clicks++;
+                }
+
+                if(range._position == -1)
+                {
+                    range._position = 99;
+                }
             }
-            
+
             return range;
         }
         
-        public static implicit operator int(CombinationRange range) => range._position;
+        public static implicit operator int(Combination range) => range._position;
+
+        public int GetClicks()
+        {
+            return _clicks;
+        }
+    }
+
+    public int GetClicks(string[] lines)
+    {
+        var combination = new Combination();
+
+        foreach (var line in lines)
+        {
+            combination.Turn(line);
+        }
+
+        return combination.GetClicks();
     }
 }

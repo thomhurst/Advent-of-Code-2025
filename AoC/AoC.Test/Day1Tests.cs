@@ -13,4 +13,14 @@ public class Day1Tests
         
         Console.WriteLine(result);
     }
+    
+    [Test]
+    public async Task Part2()
+    {
+        var lines = await File.ReadAllLinesAsync("Day1.txt");
+        
+        var result = _day1.GetClicks(lines);
+        
+        Console.WriteLine(result);
+    }
 }
