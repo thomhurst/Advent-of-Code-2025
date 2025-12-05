@@ -1,0 +1,22 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AoC", "AoC\AoC.csproj", "{77839D61-6D9C-4975-A005-749924E327F7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AoC.Test", "AoC.Test\AoC.Test.csproj", "{D64BAABD-6AB1-4B07-A5A6-549863205AA6}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{77839D61-6D9C-4975-A005-749924E327F7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{77839D61-6D9C-4975-A005-749924E327F7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{77839D61-6D9C-4975-A005-749924E327F7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{77839D61-6D9C-4975-A005-749924E327F7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D64BAABD-6AB1-4B07-A5A6-549863205AA6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D64BAABD-6AB1-4B07-A5A6-549863205AA6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D64BAABD-6AB1-4B07-A5A6-549863205AA6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D64BAABD-6AB1-4B07-A5A6-549863205AA6}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
